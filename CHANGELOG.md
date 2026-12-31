@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0-rc.1 (pre-release)
+
+- Introduced an isolated core for Linux with an explicit destination and a preview mode.
+- Separated eight optional installation profiles from offline verification.
+- Added local skill examples, planning notes and JSON checks for installation integrity.
+- Added synthetic integration tests and a read-only CI definition.
+- Kept document, code indexing, media and audit adapters optional. Live integration coverage depends on the selected environment.
