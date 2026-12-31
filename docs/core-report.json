@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "suites": [
+    "core"
+  ],
+  "checks": {
+    "manifest": true,
+    "env.sh": true,
+    "graph.py": true,
+    "pdf.py": true,
+    "verify.py": true,
+    "VERSION": true,
+    "bin/wpk-graph": true,
+    "bin/wpk-pdf": true,
+    "bin/wpk-plan": true,
+    "bin/plugin-eval": true,
+    "skills/wpk-code/SKILL.md": true,
+    "skills/wpk-plan/SKILL.md": true,
+    "skills/wpk-media/SKILL.md": true,
+    "skills/wpk-docs/SKILL.md": true,
+    "skills/wpk-audit/SKILL.md": true,
+    "shell": true,
+    "plan": true
+  }
+}
