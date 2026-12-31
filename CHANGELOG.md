@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a disposable Linux trial with a JSON result and optional FFmpeg checks.
+
 ## 0.1.0-rc.1 (pre-release)
 
 - Introduced an isolated core for Linux with an explicit destination and a preview mode.

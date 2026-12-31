@@ -10,7 +10,23 @@ The offline core passed 23 tests on Linux with Python 3.12 and 3.13. The standal
 
 Workspace Proofkit is an independent project. External tools retain their [own licenses](docs/LICENSING.md).
 
-## Try it offline
+## Try it without a permanent install
+
+[Download the main branch](https://github.com/alexeysalikhov1987-del/workspace-proofkit/archive/refs/heads/main.zip) · [View the trial script](try.sh) · [Report a trial result](https://github.com/alexeysalikhov1987-del/workspace-proofkit/issues/new?title=Linux%20trial%20%E2%80%93%20&body=Linux%20distribution%20and%20version%3A%0APython%20version%3A%0ACommand%20%28bash%20try.sh%20or%20bash%20try.sh%20--ffmpeg%29%3A%0AResult%20%28ok%20or%20failing%20check%20names%29%3A%0AWhat%20was%20unclear%20or%20unexpected%3F%0A%0APlease%20omit%20full%20logs%2C%20usernames%2C%20paths%2C%20tokens%20and%20private%20files.%20For%20security%20issues%2C%20see%20SECURITY.md.)
+
+On Linux, unpack the main branch and open a terminal in the extracted directory. You need Python 3.11+, Bash and standard shell utilities. The trial is available on **main**. The earlier v0.1.0-rc.1 archive has the manual quick start below.
+
+```bash
+bash try.sh
+```
+
+Look for `"ok": true` in the JSON output. The script uses a temporary home, performs the core checks and cleans up on exit. It downloads no packages and sends no report. It requires no API key or administrator access.
+
+If FFmpeg and ffprobe are already installed, try `bash try.sh --ffmpeg`. This also generates a one-second test clip, checks the frame count and decodes it. A failed check produces a nonzero exit code.
+
+**Help test Linux compatibility.** We are looking for results from Python 3.11 and minimal Linux images, especially where a tool is missing. Check [existing issues](https://github.com/alexeysalikhov1987-del/workspace-proofkit/issues) first. Share your distribution, Python version and failed check names, or tell us what made setup confusing. Omit full logs, private paths and credentials. Follow [SECURITY.md](SECURITY.md) for sensitive findings.
+
+## Install the offline core
 
 Use Linux with Python 3.11 or newer, Bash, standard shell utilities and a trusted PATH. Start in the unpacked source directory. No API key, account, system installation or model call is needed.
 
