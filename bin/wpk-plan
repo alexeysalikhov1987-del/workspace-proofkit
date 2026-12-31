@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Keep one private notebook per project, outside the source tree."""
+import hashlib
+import os
+from pathlib import Path
+
+os.umask(0o077)
+key = hashlib.sha256(os.fsencode(Path.cwd())).hexdigest()
+dest = Path.home() / '.local/state/workspace-proofkit' / key
+if dest.resolve() != dest:
+    raise SystemExit('Refusing linked state directory')
+dest.mkdir(parents=True, exist_ok=True)
+if dest.stat().st_mode & 0o077 or dest.stat().st_uid != os.getuid():
+    raise SystemExit('Expected private state directory')
+for name in ('task_plan', 'progress', 'findings'):
+    note = dest / (name + '.md')
+    if note.is_symlink() or (note.exists() and not note.is_file()):
+        raise SystemExit('Unexpected note type')
+    if not note.exists():
+        with note.open('x') as out:
+            print('# ' + name.replace('_', ' ').title(), file=out)
+print(dest)

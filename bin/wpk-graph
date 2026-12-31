@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+WPK="$(cd -- "$(dirname -- "$0")/.." && pwd -P)"
+if [[ ! -f "$WPK/py/graph/bin/python" ]]; then
+  echo 'Missing graph profile. See install.py --help.' >&2
+  exit 2
+fi
+umask 077
+exec env -i HOME="$HOME" LANG=C.UTF-8 PATH=/usr/bin:/bin GRAPHIFY_MAX_WORKERS=2 GRAPHIFY_NO_TIPS=1 GRAPHIFY_QUERY_LOG_DISABLE=1 GRAPHIFY_NO_AUTO_REFRESH=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$WPK/py/graph/bin/python" -IB "$WPK/graph.py" "$@"

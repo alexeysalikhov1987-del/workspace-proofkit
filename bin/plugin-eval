@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+WPK="$(cd -- "$(dirname -- "$0")/.." && pwd -P)"
+if [[ ! -f "$WPK/refs/plugins/plugins/plugin-eval/scripts/plugin-eval.js" ]]; then
+  echo 'Missing audit profile. See install.py --help.' >&2
+  exit 2
+fi
+[[ ${1:-} == analyze ]] || exit 2
+for arg in "$@"; do [[ $arg != *metric-pack* ]] || exit 2;done
+exec node "$WPK/refs/plugins/plugins/plugin-eval/scripts/plugin-eval.js" "$@"

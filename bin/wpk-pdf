@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+WPK="$(cd -- "$(dirname -- "$0")/.." && pwd -P)"
+if [[ ! -f "$WPK/py/doc/bin/python" ]]; then
+  echo 'Missing docs profile. See install.py --help.' >&2
+  exit 2
+fi
+umask 077
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+if (( $# < 2 )); then echo 'Usage: wpk-pdf FILE.pdf NEW_DIR [--ocr] [--lang eng]' >&2; exit 2; fi
+exec "$WPK/py/doc/bin/python" -IB "$WPK/pdf.py" "$1" -o "$2" "${@:3}"
