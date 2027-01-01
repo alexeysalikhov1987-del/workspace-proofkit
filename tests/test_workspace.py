@@ -55,6 +55,38 @@ class Workspace(unittest.TestCase):
         self.assertEqual(list(scratch.iterdir()), [])
         self.assertEqual(list(self.home.iterdir()), [scratch])
 
+    def media_path(self):
+        self.install()
+        tools = self.home / 'tools'
+        tools.mkdir()
+        for name in ('bash', 'dirname', 'python3'):
+            (tools / name).symlink_to(shutil.which(name))
+        self.env['PATH'] = str(tools)
+        return tools
+
+    def test_ffmpeg_reports_missing_commands(self):
+        tools = self.media_path()
+        self.assertNotIn('ffmpeg-on-path', self.verify()['checks'])
+        checks = self.verify('--suite', 'ffmpeg', ok=False)['checks']
+        self.assertFalse(checks['ffmpeg-on-path'])
+        self.assertFalse(checks['ffprobe-on-path'])
+        (tools / 'ffmpeg').symlink_to('/bin/false')
+        checks = self.verify('--suite', 'ffmpeg', ok=False)['checks']
+        self.assertTrue(checks['ffmpeg-on-path'])
+        self.assertFalse(checks['ffprobe-on-path'])
+        self.assertFalse(checks['generate'])
+
+    def test_ffmpeg_requires_exact_frame_count(self):
+        tools = self.media_path()
+        (tools / 'ffmpeg').symlink_to('/bin/true')
+        probe = tools / 'ffprobe'
+        probe.write_text('#!/bin/sh\necho 125\n')
+        probe.chmod(0o700)
+        checks = self.verify('--suite', 'ffmpeg', ok=False)['checks']
+        self.assertFalse(checks['probe'])
+        probe.write_text('#!/bin/sh\necho 25\n')
+        self.assertTrue(self.verify('--suite', 'ffmpeg')['ok'])
+
     def test_isolated_repeatable_core(self):
         self.install()
         self.assertEqual(set(self.home.iterdir()), {self.prefix})

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added separate FFmpeg and ffprobe availability checks to the ffmpeg and media suites. The frame check now rejects counts such as 125 that previously matched 25.
+- Use the disposable trial or a fresh installation prefix for the updated verifier. The installer preserves existing files.
 - Added a disposable Linux trial with a JSON result and optional FFmpeg checks.
 - Fixed trial launches from another directory with a relative TMPDIR or a CDPATH that printed a path before the JSON report.
 
