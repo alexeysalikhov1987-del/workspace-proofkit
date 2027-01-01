@@ -39,6 +39,22 @@ class Workspace(unittest.TestCase):
         self.assertNotIn(str(self.home), data)
         return json.loads(data)
 
+    def test_trial_preserves_json_with_cdpath(self):
+        (self.home / 'kit').symlink_to(ROOT, target_is_directory=True)
+        self.env['CDPATH'] = '.'
+        output = self.invoke('bash', 'kit/try.sh', cwd=self.home)
+        self.assertTrue(json.loads(output)['ok'])
+        self.assertNotIn(str(self.home), output)
+
+    def test_trial_uses_callers_relative_tmpdir(self):
+        scratch = self.home / 'trial space'
+        scratch.mkdir()
+        self.env['TMPDIR'] = scratch.name
+        output = self.invoke('bash', ROOT / 'try.sh', cwd=self.home)
+        self.assertTrue(json.loads(output)['ok'])
+        self.assertEqual(list(scratch.iterdir()), [])
+        self.assertEqual(list(self.home.iterdir()), [scratch])
+
     def test_isolated_repeatable_core(self):
         self.install()
         self.assertEqual(set(self.home.iterdir()), {self.prefix})
