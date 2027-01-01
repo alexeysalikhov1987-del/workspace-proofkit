@@ -6,7 +6,7 @@ A command can be on PATH while its browser is missing, its OCR language is unava
 
 **v0.1.0-rc.1 · Pre-release** | [MIT license](LICENSE) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md)
 
-The offline core passed 25 tests on Linux with Python 3.12 and 3.13. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
+The offline core passed 27 tests on Linux with Python 3.12 and 3.13. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
 
 Workspace Proofkit is an independent project. External tools retain their [own licenses](docs/LICENSING.md).
 
@@ -22,7 +22,7 @@ bash try.sh
 
 Look for `"ok": true` in the JSON output. The script uses a temporary home, performs the core checks and cleans up on exit. It downloads no packages and sends no report. It requires no API key or administrator access.
 
-If FFmpeg and ffprobe are already installed, try `bash try.sh --ffmpeg`. This also generates a one-second test clip, checks the frame count and decodes it. A failed check produces a nonzero exit code.
+If FFmpeg and ffprobe are already installed, try `bash try.sh --ffmpeg`. This also generates a one-second test clip, checks the frame count and decodes it. A failed check produces a nonzero exit code. For help, see [how to read the checks](#read-a-report).
 
 **Help test Linux compatibility.** We are looking for results from Python 3.11 and minimal Linux images, especially where a tool is missing. Check [existing issues](https://github.com/alexeysalikhov1987-del/workspace-proofkit/issues) first. Share your distribution, Python version and failed check names, or tell us what made setup confusing. Omit full logs, private paths and credentials. Follow [SECURITY.md](SECURITY.md) for sensitive findings.
 
@@ -64,7 +64,16 @@ For a complete example see [the sample report](docs/core-report.json). Try an ad
 python3 -IB "$WPK/verify.py" --suite ffmpeg
 ```
 
-The test creates a one-second 320×240 clip, checks the frame count and decodes the output. Temporary files are removed at exit.
+The test creates a one-second 320×240 clip, requires exactly 25 frames and decodes the output. Temporary files are removed at exit.
+
+| If this check is false | What to check first |
+| --- | --- |
+| `ffmpeg-on-path` or `ffprobe-on-path` | The named executable was not found on PATH. Check that your FFmpeg package includes both tools and that they are executable in the same shell. |
+| `generate` | Check FFmpeg's lavfi color source and MPEG-4 encoder. If generation fails, fix it before investigating probe or decode failures. |
+| `probe` | With a working encoder and ffprobe, the clip must report exactly 25 frames. |
+| `decode` | Check whether FFmpeg can decode MPEG-4 video. |
+
+The two PATH checks only test availability. A command can be present and still fail. Run `bash try.sh` without `--ffmpeg` to test the core alone. To try an updated verifier without changing an older installation, run the trial from the new source directory.
 
 ## Add capabilities deliberately
 

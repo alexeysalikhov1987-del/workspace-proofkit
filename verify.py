@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess as sp
 import sys
 import tempfile
@@ -24,11 +25,13 @@ def run_checks(suites, tmp):
                HYPERFRAMES_NO_TELEMETRY='1', REMOTION_DISABLE_TELEMETRY='1',
                PAPERCLIP_TELEMETRY_DISABLED='1')
 
-    def check(label, cmd, match=None, cwd=tmp, timeout=75):
+    def check(label, cmd, match=None, cwd=tmp, timeout=75, *, exact=None):
         try:
             proc = sp.run(cmd, cwd=cwd, timeout=timeout, env=env, stdout=sp.PIPE,
                           stderr=sp.DEVNULL, text=True, errors='replace')
             results[label] = proc.returncode == 0 and (match is None or match in proc.stdout)
+            if exact is not None:
+                results[label] &= proc.stdout.strip() == exact
         except (OSError, sp.TimeoutExpired):
             results[label] = False
 
@@ -84,10 +87,14 @@ def run_checks(suites, tmp):
         check('yt-dlp', [tool('yt-dlp'), '--ignore-config', '--version'])
         check('hyperframes', [js('hf', 'hyperframes'), '--version'])
     if {'media', 'ffmpeg'} & suites:
+        # Resolve relative PATH entries as the child processes see them.
+        path = os.pathsep.join(str(tmp / entry) for entry in os.get_exec_path(env))
+        for name in ('ffmpeg', 'ffprobe'):
+            results[name + '-on-path'] = shutil.which(name, path=path) is not None
         check('generate', ['ffmpeg', '-nostdin', '-v', 'error', '-f', 'lavfi', '-i',
                            'color=blue:s=320x240:r=25:d=1', '-c:v', 'mpeg4', 'test.mp4'])
         check('probe', ['ffprobe', '-v', 'error', '-show_entries', 'stream=nb_frames',
-                        '-of', 'csv=p=0', 'test.mp4'], '25\n')
+                        '-of', 'csv=p=0', 'test.mp4'], exact='25')
         check('decode', ['ffmpeg', '-v', 'error', '-xerror', '-i', 'test.mp4', '-f', 'null', '-'])
     if 'audit' in suites:
         for name in SKILLS:
