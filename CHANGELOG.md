@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a disposable Linux trial with a JSON result and optional FFmpeg checks.
+- Fixed trial launches from another directory with a relative TMPDIR or a CDPATH that printed a path before the JSON report.
 
 ## 0.1.0-rc.1 (pre-release)
 

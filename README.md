@@ -6,7 +6,7 @@ A command can be on PATH while its browser is missing, its OCR language is unava
 
 **v0.1.0-rc.1 · Pre-release** | [MIT license](LICENSE) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md)
 
-The offline core passed 23 tests on Linux with Python 3.12 and 3.13. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
+The offline core passed 25 tests on Linux with Python 3.12 and 3.13. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
 
 Workspace Proofkit is an independent project. External tools retain their [own licenses](docs/LICENSING.md).
 
