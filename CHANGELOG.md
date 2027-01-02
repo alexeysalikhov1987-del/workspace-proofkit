@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Test the offline core on Python 3.11 through 3.14 in Linux CI. Verify source checksums and compare trial output with the documented JSON report.
 - Added separate FFmpeg and ffprobe availability checks to the ffmpeg and media suites. The frame check now rejects counts such as 125 that previously matched 25.
 - Use the disposable trial or a fresh installation prefix for the updated verifier. The installer preserves existing files.
 - Added a disposable Linux trial with a JSON result and optional FFmpeg checks.
