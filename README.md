@@ -6,7 +6,7 @@ A command can be on PATH while its browser is missing, its OCR language is unava
 
 **v0.1.0-rc.1 · Pre-release** | [MIT license](LICENSE) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md)
 
-The offline core passed 27 tests on Linux with Python 3.12 and 3.13. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
+The [Linux CI workflow](https://github.com/alexeysalikhov1987-del/workspace-proofkit/actions/workflows/check.yml) runs 27 offline core tests on Python 3.11, 3.12, 3.13 and 3.14. The standalone FFmpeg check also passed. All eight optional profiles are **experimental**. Their complete installations have not been verified. In particular, the first browser trial could not start because the Chromium executable was missing.
 
 Workspace Proofkit is an independent project. External tools retain their [own licenses](docs/LICENSING.md).
 
@@ -24,7 +24,7 @@ Look for `"ok": true` in the JSON output. The script uses a temporary home, perf
 
 If FFmpeg and ffprobe are already installed, try `bash try.sh --ffmpeg`. This also generates a one-second test clip, checks the frame count and decodes it. A failed check produces a nonzero exit code. For help, see [how to read the checks](#read-a-report).
 
-**Help test Linux compatibility.** We are looking for results from Python 3.11 and minimal Linux images, especially where a tool is missing. Check [existing issues](https://github.com/alexeysalikhov1987-del/workspace-proofkit/issues) first. Share your distribution, Python version and failed check names, or tell us what made setup confusing. Omit full logs, private paths and credentials. Follow [SECURITY.md](SECURITY.md) for sensitive findings.
+**Help test Linux compatibility.** We welcome results from minimal Linux images and distributions other than Ubuntu, especially where a tool is missing. Check [existing issues](https://github.com/alexeysalikhov1987-del/workspace-proofkit/issues) first. Share your distribution, Python version and failed check names, or tell us what made setup confusing. Omit full logs, private paths and credentials. Follow [SECURITY.md](SECURITY.md) for sensitive findings.
 
 ## Install the offline core
 
@@ -114,7 +114,7 @@ Use Python 3.12 and Node.js 24 as the initial targets for optional profiles. Pac
 
 ## Maintenance
 
-Run `bash tests/ci.sh` for the offline test suite. For repeated use, review [the contributor guide](CONTRIBUTING.md) and [maintenance workflow](docs/MAINTENANCE.md).
+Run `bash tests/ci.sh` for the offline test suite. CI also compares the output of `bash try.sh` with [the sample report](docs/core-report.json) and verifies the files listed in SHA256SUMS. After an intentional edit, run `sha256sum path/to/file` and update that entry in SHA256SUMS. Add entries for new source files and remove entries for deleted ones. Check the result with `sha256sum --check --strict --quiet SHA256SUMS`. For repeated use, review [the contributor guide](CONTRIBUTING.md) and [maintenance workflow](docs/MAINTENANCE.md).
 
 Reinstalling identical core files is supported. A differing local file or an unmanaged nonempty directory stops installation. Choose a fresh prefix for a new version. After an interrupted optional install, inspect install.json in the prefix for the last requested batch and rerun verification. This file records provisioning outcomes, not verification results.
 
