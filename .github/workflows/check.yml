@@ -6,12 +6,27 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: Python ${{ matrix.python }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           persist-credentials: false
+      - name: Check source files against the manifest
+        run: sha256sum --check --strict --quiet SHA256SUMS
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
       - name: Run isolated tests and verify installation
         shell: bash
-        run: bash tests/ci.sh
+        run: |
+          python3 -IB -c 'import sys; print(sys.version); assert sys.version_info[:2] == tuple(map(int, "${{ matrix.python }}".split(".")))'
+          bash tests/ci.sh
+      - name: Compare the trial output with the documented report
+        shell: bash
+        run: bash try.sh | diff -u docs/core-report.json -
